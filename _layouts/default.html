@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% if page.listed == false %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="preload" href="{{ '/assets/fonts/rowdies-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/lato-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <meta name="description" content="{{ page.description | default: site.description | default: 'Portfolio of Nicholas Morse — Technical Artist, Photographer, and Game Developer.' }}">
   <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="icon" type="image/x-icon" href="{{ '/assets/favicons/favicon.ico' | relative_url }}">
@@ -10,13 +13,13 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/favicons/favicon-16x16.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/favicons/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/assets/site.webmanifest' | relative_url }}">
-  <!-- parallel link tags instead of @import chain — all fetched simultaneously -->
+  <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/nav.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/carousel.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/post.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/blocks.css' | relative_url }}">
   {% if page.layout == 'post' %}
@@ -44,15 +47,19 @@
   </footer>
 
   <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/youtube.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/video.js' | relative_url }}"></script>
 
   {% if page.body_class == 'page-home' %}
-  <script src="{{ '/assets/js/hero.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/home.js' | relative_url }}"></script>
+  {% endif %}
+
+  {% if page.body_class == 'page-section' %}
   <script src="{{ '/assets/js/portfolio-grid.js' | relative_url }}"></script>
   {% endif %}
 
   {% if page.body_class == 'page-blog' %}
-  <script src="{{ '/assets/js/carousel.js' | relative_url }}"></script>
-  <script src="{{ '/assets/js/gallery.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/blog-filter.js' | relative_url }}"></script>
   {% endif %}
 
   {% if page.layout == 'portfolio-post' %}

@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Paper Generator Addon"
 date: 2026-06-01
 category: coding
+tags: [tool]
+sections: [systems]
 priority: 1
 hero_animated: true
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1790909583/Paper_Generator_Showcase_jjlfm0.webp"
@@ -20,10 +22,13 @@ blocks:
       - "Pick either a PDF or a folder of images, and the add-on turns every page into its own 3D object with automatic materials. PDFs are converted to images first using PyMuPDF, which installs with one click the first time you use it."
       - "Then, customize how your pages are scattered. Curve mode stacks them along a bezier curve, and the shape modes scatter them inside a generated mesh. You can play around with the offset and rotation parameters, or [TAB] into edit mode to alter the scatter-mesh or curve. There are two types of applicable paper textures, which are textured and wrinkled, which automatically get applied to the pages. Finalize converts everything into individual 3D objects with their materials."
 
-  - type: note
+  - type: link
     id: "link"
-    title: "Get It on GitHub"
-    text: "https://github.com/BigGuyNickM/Paper-Generator-Blender-Addon"
+    title: "Paper Generator Addon"
+    label: "GitHub"
+    description: "Source code and download for the Blender add-on."
+    url: "https://github.com/BigGuyNickM/Paper-Generator-Blender-Addon"
+    button: "View on GitHub"
 
   - type: image
     id: "setup"

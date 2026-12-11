@@ -1,0 +1,35 @@
+{% assign block = include.block %}
+{% assign kids = "" | split: "" %}
+
+{% if block.posts %}
+  {% for slug in block.posts %}
+    {% assign hit = site.portfolio | where: "slug", slug | first %}
+    {% if hit %}
+      {% assign kids = kids | push: hit %}
+    {% endif %}
+  {% endfor %}
+  {% assign default_title = "Built with" %}
+{% else %}
+  {% assign kids = site.portfolio | where: "parent", page.slug | sort: "date" %}
+  {% assign default_title = "Built from" %}
+{% endif %}
+
+{% if kids.size > 0 %}
+<div class="block block--children" id="{{ block.id }}">
+  <h3 class="block-title">{{ block.title | default: default_title }}</h3>
+  {% if block.text %}
+    <p class="block-text-body">{{ block.text }}</p>
+  {% endif %}
+  <div class="blog-list blog-list--cols-1">
+    {% for kid in kids %}
+      {% assign kid_url = kid.url | relative_url %}
+      {% if block.posts %}
+        {% assign kid_blurb = kid.description %}
+      {% else %}
+        {% assign kid_blurb = kid.role | default: kid.description %}
+      {% endif %}
+      {% include blog-card.html url=kid_url thumbnail=kid.thumbnail animated=kid.hero_animated category=kid.category date=kid.date title=kid.title excerpt=kid_blurb %}
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Emotions"
 date: 2025-11-19
 category: photography
+tags: [photography]
+sections: [projects]
 priority: 2
 hero_focus: 15
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773449027/Emotions_Sadness_xk8i7o.webp"

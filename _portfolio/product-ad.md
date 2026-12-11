@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Product Ad"
 date: 2025-09-25
 category: 3d
+tags: [render]
+sections: [3d]
 priority: 3
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773359175/Product-Ad_FinalProduct_vdl2yr.webp"
 blog_post: "product-ad"

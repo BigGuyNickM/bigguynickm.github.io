@@ -1,0 +1,17 @@
+{% assign clean_src = include.src | split: '?' | first %}
+{% assign ext = clean_src | split: '.' | last | downcase %}
+{% if ext == 'webm' or ext == 'mp4' %}
+  {% assign poster = include.src | replace: '.webm', '.jpg' | replace: '.mp4', '.jpg' %}
+  <video class="{{ include.cls }}" src="{{ include.src }}" poster="{{ poster }}" muted loop playsinline preload="metadata" data-autoplay></video>
+{% elsif include.animated %}
+  {% assign still_transform = '/upload/pg_1,f_auto,q_auto,w_' | append: include.w | append: '/' %}
+  {% assign still_src = include.src | replace: '/upload/', still_transform %}
+  <picture style="display: contents;">
+    <source media="(hover: none)" srcset="{{ still_src }}">
+    <img src="{{ include.src }}" alt="{{ include.alt }}" class="{{ include.cls }}" loading="lazy">
+  </picture>
+{% else %}
+  {% assign transform = '/upload/f_auto,q_auto,w_' | append: include.w | append: '/' %}
+  {% assign img_src = include.src | replace: '/upload/', transform %}
+  <img src="{{ img_src }}" alt="{{ include.alt }}" class="{{ include.cls }}" loading="lazy">
+{% endif %}

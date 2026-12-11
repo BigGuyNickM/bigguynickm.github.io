@@ -1,0 +1,20 @@
+{% assign slug = include.section %}
+{% assign mine = site.portfolio | where_exp: "i", "i.sections contains slug" | sort: "date" | reverse %}
+{% assign ordered = "" | split: "" %}
+{% for item in mine %}{% if item.priority == 1 %}{% assign ordered = ordered | push: item %}{% endif %}{% endfor %}
+{% for item in mine %}{% if item.priority != 1 and item.priority != 3 %}{% assign ordered = ordered | push: item %}{% endif %}{% endfor %}
+{% for item in mine %}{% if item.priority == 3 %}{% assign ordered = ordered | push: item %}{% endif %}{% endfor %}
+
+<div class="portfolio-grid">
+  {% for item in ordered %}
+    {% include post-card.html
+      url=item.url
+      title=item.title
+      category=item.category
+      thumbnail=item.thumbnail
+      date=item.date
+      animated=item.hero_animated
+      tags=item.tags
+    %}
+  {% endfor %}
+</div>

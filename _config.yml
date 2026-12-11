@@ -1,6 +1,11 @@
 # Site
 title:       Nicholas Morse
-description: Portfolio of Nicholas Morse — Technical Artist, Photographer, and Game Developer.
+tagline: "Technical Designer"
+description: Portfolio of Nicholas Morse — Technical Designer, Artist, and Game Developer.
+default_banner: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773356239/Landscape_Destiny_mwxcdl.webp"
+reel_id: "JtgyTpfYYC4"
+blog_columns: 2
+home_blog_count: 4
 url:         "https://bigguynickm.github.io"
 baseurl:     ""
 lang:        en
@@ -26,7 +31,17 @@ collections:
   portfolio:
     output: true
     permalink: /portfolio/:name/
+  sections:
+    output: true
+    permalink: /section/:name/
 
+defaults:
+  - scope:
+      path: ""
+      type: sections
+    values:
+      layout: section
+      body_class: page-section
 # Exclude from _site output
 exclude:
   - Gemfile
@@ -34,7 +49,6 @@ exclude:
   - README.md
   - .gitignore
   - .jekyll-cache
-  # Favicons live in assets/favicons/; avoid duplicating in root
   - favicon.ico
   - favicon-16x16.png
   - favicon-32x32.png

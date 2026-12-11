@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Terrain Chunking Test Project"
 date: 2025-02-14
 category: coding
+tags: [system, prototype]
+sections: [systems]
 priority: 2
 hero_animated: true
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1777832973/Terrain_Chunker_Grass_qb1jmx.webp"

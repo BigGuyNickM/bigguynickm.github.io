@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Terrain Painter"
 date: 2024-11-29
 category: game
+tags: [2d-game]
+sections: [projects]
 priority: 2
 hero_animated: true
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1774046451/Terrain_Brushes_uqdylq.webp"

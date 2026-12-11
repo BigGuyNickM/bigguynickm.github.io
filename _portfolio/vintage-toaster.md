@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Vintage Toaster"
 date: 2025-11-19
 category: 3d
+tags: [render]
+sections: [3d]
 priority: 2
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773342702/Vintage_Toaster_Final_Render_s4cgix.jpg"
 blog_post: "vintage-toaster"

@@ -1,18 +1,17 @@
-{% if include.animated %}
-  {% assign opt_thumb = include.thumbnail %}
-{% else %}
-  {% assign opt_thumb = include.thumbnail | replace: '/upload/', '/upload/f_auto,q_auto,w_820/' %}
-{% endif %}
 <a href="{{ include.url }}"
-   class="post-card post-card--{{ include.category }}">
+   class="post-card post-card--{{ include.category }}"
+   {% if include.tags %}data-tags="{{ include.tags | join: ' ' }}"{% endif %}>
 
-  <img src="{{ opt_thumb }}" alt="{{ include.title }}" class="post-card-img" loading="lazy">
+  {% include thumb-media.html src=include.thumbnail animated=include.animated w=820 alt=include.title cls="post-card-img" %}
 
   <div class="post-card-inner">
     <span class="post-card-date">{{ include.date | date: "%b %Y" }}</span>
     <div class="post-card-footer">
       <span class="post-card-category">{{ include.category }}</span>
       <h3 class="post-card-title">{{ include.title }}</h3>
+      {% if include.tags %}
+        <div class="tag-row">{% include tag-list.html tags=include.tags %}</div>
+      {% endif %}
     </div>
   </div>
 

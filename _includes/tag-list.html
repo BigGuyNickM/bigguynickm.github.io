@@ -1,0 +1,6 @@
+{% for key in include.tags %}
+  {% assign tag = site.data.tags[key] %}
+  {% if tag %}
+    <span class="tag">{{ tag.label }}</span>
+  {% endif %}
+{% endfor %}

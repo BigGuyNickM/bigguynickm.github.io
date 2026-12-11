@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Sorry You're Dead"
 date: 2026-02-13
 category: game
+tags: [2d-game]
+sections: [projects]
 priority: 1
 hero_animated: true
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1777309893/Sorry_Youre_Dead_Compound_va2mck.webp"
@@ -10,6 +12,12 @@ blog_post: "sorry-youre-dead-game"
 description: "A 2D Stardew-inspired game set in the zombie apocalypse, made with a 6-person team for my Game Design Studio 1 class, I am only going over the parts I made in the post. As the environment artist, I made the tile art, sprites, and shaders that bring the world to life, and I also coded some of the game's systems and UI. I did not make the character sprites. I also used this project as an excuse to finally learn pixel art, so I hope you enjoy it."
 
 blocks:
+  - type: children
+    id: "systems-used"
+    title: "Built with"
+    text: "Features these other systems I've made:"
+    posts: [tile-overlay-shader]
+
   - type: image
     id: "home-screen"
     title: "Home Screen"

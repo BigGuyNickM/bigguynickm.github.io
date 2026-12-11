@@ -1,21 +1,71 @@
-{% if page.hero_animated %}
+{% assign hero_clean = page.thumbnail | split: '?' | first %}
+{% assign hero_ext = hero_clean | split: '.' | last | downcase %}
+{% if hero_ext == 'webm' or hero_ext == 'mp4' %}
+  {% assign hero_is_video = true %}
+  {% assign hero_poster = page.thumbnail | replace: '.webm', '.jpg' | replace: '.mp4', '.jpg' %}
+{% elsif page.hero_animated %}
   {% assign hero_src = page.thumbnail %}
 {% else %}
   {% assign hero_src = page.thumbnail | replace: '/upload/', '/upload/f_auto,q_auto,w_2560/' %}
 {% endif %}
 
+{% if page.layout == "post" %}
+  {% assign kind = "Breakdown" %}
+  {% assign finished = site.portfolio | where: "blog_post", page.slug | first %}
+  {% if finished %}
+    {% assign cross_url = finished.url | relative_url %}
+    {% assign cross_label = "See the finished piece →" %}
+  {% endif %}
+{% else %}
+  {% assign kind = "Portfolio" %}
+  {% if page.parent %}
+    {% assign parent_post = site.portfolio | where: "slug", page.parent | first %}
+  {% endif %}
+  {% if page.blog_post %}
+    {% assign blog = site.posts | where: "slug", page.blog_post | first %}
+  {% endif %}
+  {% if blog %}
+    {% assign cross_url = blog.url | relative_url %}
+    {% if page.blog_anchor %}
+      {% assign cross_url = cross_url | append: "#" | append: page.blog_anchor %}
+    {% endif %}
+    {% assign cross_label = "Read the full breakdown →" %}
+  {% endif %}
+{% endif %}
+
 {% assign hero_focus = page.hero_focus | default: 50 %}
+{% if hero_is_video %}
+<div class="post-hero post-hero--video">
+  <video class="post-hero-video" src="{{ page.thumbnail }}" poster="{{ hero_poster }}" style="object-position: center {{ hero_focus }}%;" autoplay muted loop playsinline data-autoplay></video>
+</div>
+{% else %}
 <div class="post-hero" style="background-image: url('{{ hero_src }}'); background-position: center {{ hero_focus }}%;"></div>
+{% endif %}
 
 <div class="post-hero-details">
 
   <div class="post-hero-meta">
-    <span class="post-hero-tag post-hero-tag--{{ page.category }}">{{ page.category }}</span>
+    {% if parent_post %}
+      <a href="{{ parent_post.url | relative_url }}" class="post-link-chip">Part of {{ parent_post.title }} →</a>
+    {% endif %}
+    <div class="post-hero-tagrow">
+      <span class="post-hero-tag post-hero-tag--{{ page.category }}">{{ page.category }}</span>
+      <span class="post-hero-kind">{{ kind }}</span>
+    </div>
     <h1 class="post-hero-title">{{ page.title }}</h1>
     <span class="post-hero-date">{{ page.date | date: "%B %d, %Y" }}</span>
+    {% if page.tags %}
+      <div class="tag-row">{% include tag-list.html tags=page.tags %}</div>
+    {% endif %}
   </div>
 
   <div class="separator"></div>
+
+  {% if cross_url %}
+    <div>
+      <a href="{{ cross_url }}" class="btn">{{ cross_label }}</a>
+    </div>
+  {% endif %}
 
   {% if page.description %}
     <p class="post-description">{{ page.description }}</p>

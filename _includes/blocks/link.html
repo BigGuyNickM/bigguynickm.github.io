@@ -1,0 +1,18 @@
+{% assign block = include.block %}
+{% assign url_parts = block.url | split: '/' %}
+{% assign host = url_parts[2] | remove: 'www.' %}
+{% assign external = false %}
+{% if block.url contains '://' %}{% assign external = true %}{% endif %}
+
+<div class="block block--link" id="{{ block.id }}">
+  <a class="link-card" href="{{ block.url }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    <div class="link-card-body">
+      <span class="link-card-label">{{ block.label | default: host }}</span>
+      <h3 class="link-card-title">{{ block.title }}</h3>
+      {% if block.description %}
+        <p class="link-card-text">{{ block.description }}</p>
+      {% endif %}
+    </div>
+    <span class="btn link-card-btn">{{ block.button | default: "Open" }}{% if external %} ↗{% else %} →{% endif %}</span>
+  </a>
+</div>

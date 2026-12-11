@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Treeline Menace 2"
 date: 2025-10-31
 category: 3d
+tags: [render]
+sections: [3d]
 priority: 1
 hero_focus: 40
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773415175/Treeline_Menace2_Final_Poster_rhzksa.webp"
@@ -31,6 +33,18 @@ blocks:
         alt: "Final render"
       - src: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773415171/Treeline_Menace2_Clay_Render_bvkzff.webp"
         alt: "Clay render"
+
+  - type: video
+    id: "render-animated"
+    title: "Animated Render"
+    src: "https://res.cloudinary.com/dbmhdbjxa/video/upload/v1796624847/Treeline_Menace2_Rendered_Animation_gkv3vx.webm"
+    description: "A short animation showing off the pre-composite scene."
+
+  - type: video
+    id: "clay-animated"
+    title: "Animated Clay"
+    src: "https://res.cloudinary.com/dbmhdbjxa/video/upload/v1796624846/Treeline_Menace2_Clay_Animation_sqmvux.webm"
+    description: "A short animation showing off the clay scene."
 
   - type: image
     id: "original"

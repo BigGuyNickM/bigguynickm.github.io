@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Tile Overlay Shader"
 date: 2026-02-13
 category: coding
+tags: [shader]
+sections: [systems]
 priority: 1
 hero_animated: true
 thumbnail: "https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773589988/Sorry_Youre_Dead_Shader_v1kfwb.webp"

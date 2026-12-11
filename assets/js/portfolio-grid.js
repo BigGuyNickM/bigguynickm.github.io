@@ -8,6 +8,8 @@ const IMAGE_WAIT_MS = 4000;
 
 let grid;
 let cards;
+let filter_btns;
+let active_filter = 'all';
 let column_count = 0;
 let layout_ready = false;
 let resize_timer = null;
@@ -20,12 +22,29 @@ const _getColumnCount = () => {
 
 const _getShortestIndex = (heights) => heights.indexOf(Math.min(...heights));
 
-const _waitForImage = (img) =>
+const _matchesFilter = (card) => {
+  if (active_filter === 'all') return true;
+  return (card.dataset.tags || '').split(' ').includes(active_filter);
+};
+
+const _loadEvent = (media) => (media.tagName === 'VIDEO' ? 'loadedmetadata' : 'load');
+
+const _waitForImage = (media) =>
   new Promise((resolve) => {
-    if (img.complete && img.naturalWidth > 0) return resolve();
-    img.addEventListener('load', resolve, { once: true });
-    img.addEventListener('error', resolve, { once: true });
+    if (media.tagName === 'VIDEO' && media.readyState >= 1) return resolve();
+    if (media.tagName !== 'VIDEO' && media.complete && media.naturalWidth > 0) return resolve();
+    media.addEventListener(_loadEvent(media), resolve, { once: true });
+    media.addEventListener('error', resolve, { once: true });
   });
+
+const _resumeVideos = () => {
+  if (window.matchMedia('(hover: none)').matches) return;
+  grid.querySelectorAll('video[data-autoplay]').forEach((video) => {
+    const rect = video.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    video.play().catch(() => {});
+  });
+};
 
 const layoutGrid = () => {
   const cols = _getColumnCount();
@@ -41,11 +60,21 @@ const layoutGrid = () => {
   grid.classList.add('is-masonry');
 
   const heights = new Array(cols).fill(0);
-  cards.forEach((card) => {
+  cards.filter(_matchesFilter).forEach((card) => {
     const target = _getShortestIndex(heights);
     columns[target].appendChild(card);
     heights[target] += card.offsetHeight;
   });
+
+  _resumeVideos();
+};
+
+const applyFilter = (filter) => {
+  if (!layout_ready) return;
+  if (filter === active_filter) return;
+  active_filter = filter;
+  filter_btns.forEach((btn) => btn.classList.toggle('active', btn.dataset.filter === filter));
+  layoutGrid();
 };
 
 const _scheduleRelayout = () => {
@@ -68,12 +97,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   cards = Array.from(grid.querySelectorAll('.post-card'));
   if (!cards.length) return;
 
+  filter_btns = document.querySelectorAll('.filter-btn');
+  filter_btns.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+  });
+
   grid.style.visibility = 'hidden';
 
   const images = cards.map((card) => card.querySelector('.post-card-img')).filter(Boolean);
   images.forEach((img) => {
     img.loading = 'eager';
-    img.addEventListener('load', _scheduleRelayout);
+    img.addEventListener(_loadEvent(img), _scheduleRelayout);
   });
 
   await Promise.race([

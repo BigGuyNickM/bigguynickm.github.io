@@ -3,6 +3,8 @@ layout: portfolio-post
 title: "Animated Game Character"
 date: 2026-02-10
 category: 3d
+tags: [character, animation]
+sections: [3d, employer-test]
 featured: true
 priority: 2
 hero_focus: 10

@@ -38,14 +38,6 @@
   color: var(--text-dim);
 }
 
-.about-tools {
-  font-family: var(--font-accent);
-  font-size: var(--sz-ui-md);
-  letter-spacing: var(--ls-wide);
-  font-weight: bold;
-  line-height: 1;
-}
-
 .about-buttons {
   display: flex;
   gap: var(--gap-md);

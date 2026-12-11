@@ -26,6 +26,7 @@
   border-bottom-width: 2px;
   transition: border-color var(--trans-fast);
   aspect-ratio: 4 / 5;
+  background: var(--bg);
 }
 
 /* category color themes */
@@ -37,17 +38,16 @@
 
 .post-card:hover { border-color: var(--card-theme); }
 
-.post-card-img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--trans-mid); }
-.post-card:hover .post-card-img { transform: scale(1.05); }
-
-/* gradient overlay */
-.post-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 40%, var(--bg-85) 100%);
-  pointer-events: none;
+.post-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--trans-mid);
+  /* fade the media itself into the card bg (same fix as the video banners); an overlay on top of a webm flickers */
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.15) 100%);
+  mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.15) 100%);
 }
+.post-card:hover .post-card-img { transform: scale(1.05); }
 
 /* text layer */
 .post-card-inner {
@@ -93,31 +93,30 @@
 .filter-bar { display: flex; flex-wrap: wrap; gap: var(--gap-sm); }
 
 .filter-btn {
-  font-family: var(--font-accent);
+  font-family: var(--font-main);
   font-size: var(--sz-ui-sm);
-  font-weight: bold;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
-  padding: var(--gap-xs) var(--gap-ml);
-  border-radius: 20px;
-  border: 1px solid var(--text-muted);
-  color: var(--text-muted);
-  background: none;
+  line-height: 1;
+  padding: 10px 24px;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  color: var(--text);
+  background: transparent;
   cursor: pointer;
-  transition: all var(--trans-fast);
+  transform: skewX(-10deg);
+  transition: background var(--trans-fast), color var(--trans-fast), border-color var(--trans-fast), transform var(--trans-fast);
 }
-.filter-btn:hover          { color: var(--text); border-color: var(--text); }
-.filter-btn.active { color: var(--purple); border-color: var(--purple); background: var(--purple-10); }
-
-.posts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-sm); }
-.posts-grid .post-card { aspect-ratio: 1; }
-
-@media (max-width: 1250px) { .posts-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 970px)  { .posts-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 690px)  { .posts-grid { grid-template-columns: 1fr; } }
-
-.post-card-hidden { display: none; }
-
-body.page-blog main { padding-top: var(--nav-height); }
+.filter-btn:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  transform: skewX(-10deg) translateY(-3px);
+}
+.filter-btn.active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--bg);
+}
 
 /* Fallback (no JS): plain row-major grid. portfolio-grid.js swaps this for balanced columns. */
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-sm); align-items: start; }

@@ -1,0 +1,43 @@
+---
+layout: default
+---
+
+{% include banner.html fade=true title=page.title %}
+
+{% if page.description and page.description != "" %}
+<section class="section section-intro" id="top">
+  <p class="section-intro-text">{{ page.description }}</p>
+</section>
+{% endif %}
+
+{% if page.reel and page.reel != "" %}
+<section class="section section--tight" id="reel">
+  <div class="section-content section-reel">
+    {% include youtube.html id=page.reel %}
+  </div>
+</section>
+{% endif %}
+
+{% assign section_posts = site.portfolio | where_exp: "i", "i.sections contains page.slug" %}
+{% assign used_tags = section_posts | map: "tags" | join: "," | split: "," %}
+
+{% capture tag_buttons %}
+  {% for tag in site.data.tags %}
+    {% if used_tags contains tag[0] %}
+      <button class="filter-btn" data-filter="{{ tag[0] }}">{{ tag[1].label }}</button>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign tag_buttons = tag_buttons | strip %}
+
+<section class="section section--flush-top" id="work">
+  <div class="section-content">
+    {% if tag_buttons != "" %}
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        {{ tag_buttons }}
+      </div>
+    {% endif %}
+    {% include section-grid.html section=page.slug %}
+  </div>
+</section>

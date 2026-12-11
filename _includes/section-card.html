@@ -1,0 +1,18 @@
+{% assign s = include.section %}
+{% assign has_img = false %}
+{% if s.image and s.image != "" %}{% assign has_img = true %}{% endif %}
+{% assign img_ext = s.image | split: '?' | first | split: '.' | last | downcase %}
+<a href="{{ s.url | relative_url }}" class="sec-card{% unless has_img %} sec-card--empty{% endunless %}">
+  {% if has_img %}
+    {% if img_ext == 'webm' or img_ext == 'mp4' %}
+      {% assign card_poster = s.image | replace: '/upload/', '/upload/so_0,q_auto:best/' | replace: '.webm', '.jpg' | replace: '.mp4', '.jpg' %}
+      <video class="sec-card-media sec-card-img" src="{{ s.image }}" poster="{{ card_poster }}" muted loop playsinline preload="metadata"></video>
+    {% else %}
+      <img class="sec-card-media sec-card-img" src="{{ s.image | replace: '/upload/', '/upload/f_auto,q_auto,w_900/' }}" alt="" loading="lazy">
+      {% if s.preview and s.preview != "" %}
+        <video class="sec-card-media sec-card-video" data-src="{{ s.preview }}" muted loop playsinline preload="none"></video>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  <span class="sec-card-title">{{ s.title | replace: " & ", "<br>&amp; " }}</span>
+</a>

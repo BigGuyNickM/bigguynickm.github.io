@@ -1,0 +1,27 @@
+{% assign block = include.block %}
+{% if block.src %}
+  {% assign ext = block.src | split: '?' | first | split: '.' | last %}
+{% endif %}
+
+<div class="block block--video" id="{{ block.id }}">
+  {% if block.title %}
+    <h3 class="block-title">{{ block.title }}</h3>
+  {% endif %}
+
+  <div class="block-media">
+    {% if block.youtube %}
+      {% include youtube.html id=block.youtube %}
+    {% else %}
+      <video class="block-video-el" playsinline preload="metadata"
+        {% if block.controls %}controls{% else %}muted loop data-autoplay{% endif %}
+        {% if block.poster %}poster="{{ block.poster }}"{% endif %}>
+        <source src="{{ block.src }}" type="video/{{ ext }}">
+        {% if block.mp4 %}<source src="{{ block.mp4 }}" type="video/mp4">{% endif %}
+      </video>
+    {% endif %}
+  </div>
+
+  {% if block.description %}
+    <p class="block-description">{{ block.description }}</p>
+  {% endif %}
+</div>

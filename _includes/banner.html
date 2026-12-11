@@ -1,0 +1,14 @@
+{% assign banner_raw = page.banner | default: site.default_banner %}
+{% assign banner_ext = banner_raw | split: '?' | first | split: '.' | last | downcase %}
+{% if banner_ext == 'webm' or banner_ext == 'mp4' %}
+  {% assign banner_poster = banner_raw | replace: '/upload/', '/upload/so_0,q_auto:best/' | replace: '.webm', '.jpg' | replace: '.mp4', '.jpg' %}
+<header class="banner banner--video{% if include.fade %} banner--fade{% endif %}">
+  <video class="banner-video" src="{{ banner_raw }}" poster="{{ banner_poster }}" autoplay muted loop playsinline preload="auto" data-autoplay></video>
+  {% if include.title %}<h1 class="banner-title">{{ include.title }}</h1>{% endif %}
+</header>
+{% else %}
+  {% assign banner_src = banner_raw | replace: '/upload/', '/upload/f_auto,q_auto,w_2560/' %}
+<header class="banner{% if include.fade %} banner--fade{% endif %}" style="background-image: url('{{ banner_src }}');">
+  {% if include.title %}<h1 class="banner-title">{{ include.title }}</h1>{% endif %}
+</header>
+{% endif %}

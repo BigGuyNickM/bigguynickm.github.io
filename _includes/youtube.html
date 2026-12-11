@@ -1,0 +1,8 @@
+{% if include.id and include.id != "" %}
+  <div class="yt" data-yt="{{ include.id }}">
+    <img class="yt-poster" src="https://i.ytimg.com/vi/{{ include.id }}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
+    <button class="yt-play" aria-label="Play video"><span></span></button>
+  </div>
+{% else %}
+  <div class="yt yt--empty"></div>
+{% endif %}

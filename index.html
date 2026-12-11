@@ -4,47 +4,46 @@ title: Home
 body_class: page-home
 ---
 
-<section class="hero" id="hero" style="background-image: url('https://res.cloudinary.com/dbmhdbjxa/image/upload/v1773356239/Landscape_Destiny_mwxcdl.webp');">
-  <div class="hero-content">
-    <div class="hero-text">
-      <h1 class="hero-name">
-        Nicholas<br>
-        <em>Morse</em>
-      </h1>
-      <ul class="hero-roles">
-        <li class="role-cyan"><span class="role-icon">◈</span> Technical Designer</li>
-        <li class="role-yellow"><span class="role-icon">★</span> Game Developer</li>
-        <li class="role-purple"><span class="role-icon">◉</span> 3D Generalist</li>
-      </ul>
+{% include banner.html %}
+
+{% assign home_sections = site.sections | where: "listed", true | sort: "order" %}
+<section class="home-sections" id="sections">
+  <div class="sec-clip">
+    <div class="sec-grid">
+      {% for s in home_sections %}
+        {% include section-card.html section=s %}
+      {% endfor %}
     </div>
   </div>
-  <button class="scroll-btn" id="scroll-btn">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </button>
 </section>
 
-<div class="hero-separator"></div>
-
-{% assign portfolio_items = site.portfolio | sort: "date" | reverse %}
-{% assign grid_items = "" | split: "" %}
-{% for item in portfolio_items %}{% if item.priority == 1 %}{% assign grid_items = grid_items | push: item %}{% endif %}{% endfor %}
-{% for item in portfolio_items %}{% if item.priority != 1 and item.priority != 3 %}{% assign grid_items = grid_items | push: item %}{% endif %}{% endfor %}
-{% for item in portfolio_items %}{% if item.priority == 3 %}{% assign grid_items = grid_items | push: item %}{% endif %}{% endfor %}
-<section class="section" id="work">
-  {% include section-heading.html label="All Work" title="Project" accent="Gallery" %}
+<section class="section" id="reel">
+  {% include section-heading.html label="Overview" title="Demo" accent="Reel" %}
   <div class="section-content">
-    <div class="portfolio-grid">
-      {% for item in grid_items %}
-        {% include post-card.html
-          url=item.url
-          title=item.title
-          category=item.category
-          thumbnail=item.thumbnail
-          date=item.date
-          animated=item.hero_animated
+    {% include youtube.html id=site.reel_id %}
+  </div>
+</section>
+
+{% assign preview_posts = site.posts | where_exp: "p", "p.private != true" | sort: "date" | reverse %}
+
+<section class="section" id="breakdowns">
+  {% include section-heading.html label="Blog" title="Project" accent="Breakdowns" %}
+  <div class="section-content">
+    <div class="blog-list blog-list--cols-{{ site.blog_columns }} blog-list--fade">
+      {% for post in preview_posts limit: site.home_blog_count %}
+        {% include blog-card.html
+          url=post.url
+          title=post.title
+          category=post.category
+          thumbnail=post.thumbnail
+          date=post.date
+          excerpt=post.description
+          animated=post.hero_animated
         %}
       {% endfor %}
+    </div>
+    <div class="section-more">
+      <a href="{{ '/blog/' | relative_url }}" class="btn">View more posts</a>
     </div>
   </div>
 </section>
@@ -63,28 +62,14 @@ body_class: page-home
 
       <div class="section-content">
         <p class="about-bio">
-          <span class="hl-yellow">Aspiring Technical Designer</span> and <span class="hl-text">Game &amp; Interactive Design senior at Alfred State College</span> with a decade+ of experience in <span class="hl-purple">3D art, digital art, graphic design</span>, and 4 years of <span class="hl-cyan">programming</span>, all converging on technical design. I love creating and have previously shipped games on Roblox that generated <span class="hl-yellow" style="font-weight: bold;"><em>$45k+</em></span> in revenue. I enjoy bridging the gap between art and code, and making things as technically sound as they look. I learn fast, adapt fast, and try to make much more than just games.
-        </p>
-
-        <p class="about-tools">
-          <span class="hl-purple">BLENDER</span> · 
-          <span class="hl-purple">MAYA</span> · 
-          <span class="hl-purple">SUBSTANCE PAINTER</span> · 
-          <span class="hl-orange">PHOTOSHOP</span> · 
-          <span class="hl-orange">LIGHTROOM</span> · 
-          <span class="hl-yellow">GODOT</span> · 
-          <span class="hl-cyan">JS/HTML</span> · 
-          <span class="hl-cyan">C#</span> · 
-          <span class="hl-cyan">GLSL</span> · 
-          <span class="hl-cyan">ODIN</span> · 
-          <span class="hl-cyan">PYTHON</span>
+          Senior in <span class="hl-text">Game &amp; Interactive Design at Alfred State College</span>, focused on <span class="hl-yellow">technical design</span>. I started in <span class="hl-purple">3D art and graphic design</span> over a decade ago, added <span class="hl-cyan">programming</span> four years ago, and have <span class="hl-yellow" style="font-weight: bold;"><em>shipped commercial games</em></span> with live updates and real players to support. Most of my projects now are <span class="hl-cyan">custom engine systems</span>, physics and animation work, and <span class="hl-purple">stylized shaders</span>. I like owning the full pipeline, keeping my architecture clean, and building tools and tech that are useful beyond a single project.
         </p>
 
         <div class="about-buttons">
-          <a href="mailto:NDMorse45@gmail.com" class="btn">NDMorse45@gmail.com</a>
+          <a href="mailto:NDMorse45@gmail.com" class="btn">Get in touch</a>
+          <a href="{{ '/assets/resume.pdf' | relative_url }}" class="btn">View resume</a>
         </div>
       </div>
     </div>
-
   </div>
 </section>

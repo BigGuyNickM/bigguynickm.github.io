@@ -1,0 +1,5 @@
+3d:          { label: "3D" }
+coding:      { label: "Code" }
+game:        { label: "Games" }
+photography: { label: "Photography" }
+design:      { label: "Design" }

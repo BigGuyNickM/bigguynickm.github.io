@@ -1,0 +1,13 @@
+tool:        { label: "Tool" }
+shader:      { label: "Shader" }
+system:      { label: "System" }
+algorithm:   { label: "Algorithm" }
+physics:     { label: "Physics" }
+animation:   { label: "Animation" }
+render:      { label: "Render" }
+character:   { label: "Character" }
+board-game:  { label: "Board Game" }
+prototype:   { label: "Prototype" }
+2d-game:     { label: "2D Game" }
+3d-game:     { label: "3D Game" }
+photography: { label: "Photography" }

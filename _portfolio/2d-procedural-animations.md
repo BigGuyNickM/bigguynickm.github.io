@@ -2,6 +2,8 @@
 layout: portfolio-post
 title: "2D Procedural Animations"
 date: 2024-11-29
+sections: [systems]
+tags: [system, animation]
 category: coding
 priority: 2
 hero_animated: true
@@ -17,6 +19,19 @@ blocks:
     id: "link"
     title: "Play it in your browser"
     text: "https://bigguynick.itch.io/2dgd-prototype"
+
+  - type: video
+    id: "demo"
+    title: "Demo"
+    youtube: "VIDEO_ID"
+    description: "Optional caption."
+
+  - type: video
+    id: "loop"
+    title: "In Action"
+    src: "https://res.cloudinary.com/.../clip.webm"
+    mp4: "https://res.cloudinary.com/.../clip.mp4"
+    poster: "https://res.cloudinary.com/.../poster.webp"
 
   - type: image
     id: "final"

@@ -1,11 +1,48 @@
+{% assign nav_sections = site.sections | where: "listed", true | sort: "order" %}
 <nav class="site-nav" id="site-nav">
   <a href="{{ '/' | relative_url }}" class="nav-logo">
-    Nicholas.<em>Morse</em>
+    <span class="nav-logo-name">Nicholas . Morse</span>
+    <span class="nav-logo-tag">{{ site.tagline }}</span>
   </a>
 
   <ul class="nav-links">
-    <li><a href="{{ '/' | relative_url }}#work" class="nav-btn" data-scroll="work">Portfolio</a></li>
-    <li><a href="{{ '/' | relative_url }}#about" class="nav-btn" data-scroll="about">About</a></li>
+    <li class="nav-dropdown">
+      <a href="{{ '/' | relative_url }}#sections" class="nav-btn" data-scroll="sections">Portfolio<span class="nav-chevron"></span></a>
+      <ul class="nav-menu">
+        {% for s in nav_sections %}
+          <li><a href="{{ s.url | relative_url }}">{{ s.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </li>
     <li><a href="{{ '/blog/' | relative_url }}" class="nav-btn">Blog</a></li>
+    <li><a href="{{ '/' | relative_url }}#about" class="nav-btn" data-scroll="about">About</a></li>
   </ul>
+
+  <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<div class="nav-overlay" id="nav-overlay">
+  <div class="nav-panel nav-panel--main">
+    <div class="nav-panel-top">
+      <button class="nav-back" data-nav-back aria-label="Close menu"></button>
+    </div>
+    <ul class="nav-panel-list">
+      <li><button class="nav-panel-link" data-nav-open>Portfolio<span class="nav-panel-arrow"></span></button></li>
+      <li><a href="{{ '/blog/' | relative_url }}" class="nav-panel-link">Blog</a></li>
+      <li><a href="{{ '/' | relative_url }}#about" class="nav-panel-link" data-scroll="about">About</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-panel nav-panel--sub">
+    <div class="nav-panel-top">
+      <button class="nav-back" data-nav-back aria-label="Back"></button>
+    </div>
+    <ul class="nav-panel-list">
+      {% for s in nav_sections %}
+        <li><a href="{{ s.url | relative_url }}" class="nav-panel-link">{{ s.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
